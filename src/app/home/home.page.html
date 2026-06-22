@@ -1,20 +1,62 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>AVA4 - Ionic + Firebase</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>CRUD com Firebase</ion-card-title>
+      <ion-card-subtitle>Cadastrar, listar, editar e excluir produtos</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-input
+          label="Nome do produto"
+          label-placement="floating"
+          [(ngModel)]="nome">
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="salvarProduto()">
+        Salvar Produto
+      </ion-button>
+
+      <ion-list>
+        <ion-item *ngFor="let produto of produtos">
+          <ion-label>{{ produto.nome }}</ion-label>
+
+          <ion-button slot="end" color="warning" (click)="editarProduto(produto)">
+            Editar
+          </ion-button>
+
+          <ion-button slot="end" color="danger" (click)="excluirProduto(produto)">
+            Excluir
+          </ion-button>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Consumo de API REST</ion-card-title>
+      <ion-card-subtitle>Dados vindos de uma API externa</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let usuario of usuarios">
+          <ion-label>
+            <h2>{{ usuario.name }}</h2>
+            <p>{{ usuario.email }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
